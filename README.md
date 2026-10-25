@@ -1,18 +1,12 @@
-# Panóptico v3.0 - Sistema de Optimización de Recursos
+# Panóptico v3.1 - Sistema de Optimización de Recursos
 
-> **Estética Retro-Profesional Lotus 1-2-3** | PowerShell 7.x | Arquitectura Modular
+Sistema avanzado de gestión de memoria RAM y servicios de Windows con funcionalidad moderna.
 
-Sistema avanzado de gestión de memoria RAM y servicios de Windows con interfaz estilo años 80 y funcionalidad moderna.
+**Defecto conocido de la 3.1**: `ram2` cierra procesos sin avisar. No usarlo en esta versión.
 
 ---
 
 ## Características Principales
-
-###  Interfaz Lotus 1-2-3
-- Marcos ASCII dobles (`╔═══╗`)
-- Paleta retro: Cyan/Yellow/White sobre DarkBlue
-- Barra visual de RAM: `[#######---] 43.1%`
-- Diseño tabular tipo hoja de cálculo
 
 ### Optimización de Memoria
 - **RAM1**: Limpieza de bloatware en segundo plano
@@ -32,11 +26,11 @@ Sistema avanzado de gestión de memoria RAM y servicios de Windows con interfaz 
 
 ---
 
-##  Instalación
+## Instalación
 
 ### Requisitos
 - Windows 10/11
-- PowerShell 7.x
+- Windows PowerShell 5.1 o PowerShell 7.x
 - Permisos de Administrador (para funciones avanzadas)
 
 ### Instalación Rápida
@@ -71,10 +65,11 @@ top           # Monitor de recursos
 ram1          # Limpieza ligera
 ram2          # Compactación (Admin)
 ram3          # Modo profundo (Admin)
-hiber1        # Hibernar telemetría (Admin)
-hiber2        # Hibernar bloatware (Admin)
-hiber3        # Modo enfoque (Admin)
-reversahiber  # Restaurar servicios (Admin)
+hiber1        # Hibernar telemetría (Admin). Simula; aplica con -Ejecutar
+hiber2        # Hibernar bloatware (Admin). Simula; aplica con -Ejecutar
+hiber3        # Modo enfoque (Admin). Simula; aplica con -Ejecutar
+reversahiber  # Restaurar servicios (Admin). Simula; aplica con -Ejecutar
+panestado     # Estado de los servicios
 focalizar     # Ver apps protegidas
 ```
 
@@ -130,8 +125,8 @@ Ram1
 Ram2
 
 # 4. Hibernar servicios innecesarios
-Hiber1
-Hiber2
+Hiber1 -Ejecutar
+Hiber2 -Ejecutar
 
 # 5. Verificar mejora
 Top
@@ -149,7 +144,7 @@ Top
 # 1. Replique flujo anterior.
 
 # 2. Ejecute.
-Hiber3
+Hiber3 -Ejecutar
 Ram3
 
 # 3. Posterior a ello, asegúrese de iniciar las aplicaciones con las que trabajará.
@@ -185,6 +180,16 @@ Puede hacerlo en config.json (236-247).
 ```
 ---
 
+## Novedades v3.1
+
+- El estado de los servicios se guarda en disco: `reversahiber` funciona después de reiniciar.
+- `reversahiber` restaura el modo de inicio original. Con `-Fabrica` usa los valores de fábrica.
+- `hiber`, `reversahiber`, `purga` y `purgap` simulan primero y aplican con `-Ejecutar`.
+- Nuevo comando: `panestado`.
+- Registro de cambios en `panoptico_cambios.csv`.
+
+---
+
 ## Novedades v3.0
 
 ### Arquitectura
@@ -194,11 +199,6 @@ Puede hacerlo en config.json (236-247).
   - `config.json`: Configuración centralizada
 - **Configuración JSON**: Sistema de configuración editable sin tocar código (nueva funcionalidad)
 - **Gestión de estado**: Variables encapsuladas, eliminación de globales inseguras
-
-### Estética
-- Interfaz retro-profesional inspirada en Lotus 1-2-3
-- Barra ASCII de RAM con colores dinámicos
-- Diseño tabular tipo hoja de cálculo
 
 ### Funcionalidades Restauradas
 - Comando `lab` con logging automático (presente en v2.x, eliminado en refactorización, ahora restaurado)
@@ -217,7 +217,7 @@ Puede hacerlo en config.json (236-247).
 
 ---
 
-## 📊 Sobre la Medición de RAM
+## Sobre la Medición de RAM
 
 ### Diferencias entre Herramientas
 
@@ -258,21 +258,23 @@ Liberado:      4.3 GB
 **Ejemplo inválido**:
 ```
 Antes (Task Manager): 10.5 GB
-Después (top):         6.8 GB  ❌ (herramientas diferentes)
+Después (top):         6.8 GB  (herramientas diferentes)
 ```
 
 ---
 
-## ⚠️ Advertencias
+## Advertencias
 
 
+- **RAM2**: En la 3.1 cierra procesos sin avisar
+- **RAM1, RAM2, RAM3**: Pueden fallar si la memoria cambia en más de 2 GB
 - **RAM3**: Cierra aplicaciones activas (requiere confirmación)
 - **Hibernación**: Algunos servicios pueden afectar funcionalidad (reversible con `reversahiber`)
 - **Admin**: Funciones avanzadas requieren permisos elevados
 
 ---
 
-## 🤝 Contribuciones
+## Contribuciones
 
 Este es un proyecto personal de optimización. Si encuentras bugs o tienes sugerencias:
 1. Abre un Issue
@@ -281,7 +283,7 @@ Este es un proyecto personal de optimización. Si encuentras bugs o tienes suger
 
 ---
 
-## 📜 Licencia
+## Licencia
 
 MIT License - Úsalo libremente, modifícalo, compártelo.
 
@@ -291,11 +293,10 @@ MIT License - Úsalo libremente, modifícalo, compártelo.
 
 Inspirado en:
 - ¿Jugaste Doom en los 90? Yo sí, en un 486 de 4mb en ram y para que eso fuera posible, debíamos interrumpir la carga del sistema (iniciando MS-DOS...) con F5/F8, de esa forma liberábamos la RAM suficiente para ese y otros juegos. Eso, de alguna manera, me recuerda que, ajustando las tuercas, siempre puedes obtener mejor rendimiento.
-- Lotus 1-2-3 (estética retro)
 - Herramientas clásicas de optimización DOS/Windows
 
 ---
 
-**Versión**: 3.0.0 (Lotus Edition)  
-**Última actualización**: 2026-02-07  
+**Versión**: 3.1  
+**Última actualización**: 2026-10-25  
 **Autor**: Carlos Carriel Álvarez

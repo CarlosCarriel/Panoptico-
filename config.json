@@ -2,6 +2,7 @@
   "Settings": {
     "Theme": "Dark",
     "AdminRequired": true,
+    "ModoHibernacion": "demand",
     "MemoryThresholds": {
       "Ram2_MB": 10,
       "Ram3_MB": 100
@@ -10,23 +11,19 @@
   "Paths": {
     "Ollama": "ollama",
     "CondaHookApp": "$HOME\\anaconda3\\Scripts\\conda.exe",
-    "Logs": "$HOME\\Documents\\PowerShell\\panoptico_hibernacion.log"
+    "Estado": "$HOME\\Documents\\PowerShell\\panoptico_estado.json",
+    "Registro": "$HOME\\Documents\\PowerShell\\panoptico_cambios.csv"
   },
   "Optimization": {
     "Ram1_Targets": [
       "PhoneExperienceHost",
-      "StartMenuExperienceHost",
       "Widgets",
       "MicrosoftEdgeUpdate",
-      "*nvidia*",
-      "nvcontainer*",
-      "NVDisplay*",
-      "TextInputHost",
       "AcrobatNotificationClient",
       "cloudcode_cli",
       "backgroundTaskHost",
       "mysqld",
-      "GooglePlayGames*", 
+      "*GooglePlayGames*",
       "Lenovo.Modern.ImController",
       "AdobeCollabSync"
     ],
@@ -34,17 +31,17 @@
       "RuntimeBroker"
     ],
     "Ram3_Aggressive": [
-      "MicrosoftEdge",
-      "GoogleChrome",
+      "msedge",
+      "chrome",
       "firefox",
+      "ms-teams",
       "Teams",
       "Discord",
       "Spotify",
       "YourPhone",
       "OneDrive",
       "node",
-      "calculator",
-      "brave"
+      "CalculatorApp"
     ],
     "Ram_Exclusions": [
       "explorer",
@@ -61,7 +58,9 @@
       "Registry",
       "Memory Compression",
       "MsMpEng",
-      "NisSrv"
+      "NisSrv",
+      "avp",
+      "avpui"
     ]
   },
   "Hibernation": {
@@ -69,6 +68,7 @@
       {
         "Name": "DiagTrack",
         "Type": "Service",
+        "Modo": "disabled",
         "Desc": "Experiencias del usuario conectado y telemetría"
       },
       {
@@ -79,6 +79,7 @@
       {
         "Name": "dmwappushservice",
         "Type": "Service",
+        "Modo": "disabled",
         "Desc": "Servicio de enrutamiento de mensajes WAP Push"
       },
       {
@@ -94,11 +95,13 @@
       {
         "Name": "gupdate",
         "Type": "Service",
+        "Modo": "disabled",
         "Desc": "Servicio de actualización de Google"
       },
       {
         "Name": "gupdatem",
         "Type": "Service",
+        "Modo": "disabled",
         "Desc": "Servicio de actualización de Google (Manual)"
       },
       {
@@ -112,24 +115,25 @@
         "Desc": "Servicio de escaneo de Epson"
       },
       {
+        "Name": "*GooglePlayGames*",
+        "Type": "Task",
+        "Desc": "Tareas de Google Play Games"
+      },
+      {
         "Name": "OneSyncSvc",
         "Type": "Service",
-        "Desc": "Anfitrión de sincronización (OneDrive/Cuentas)"
+        "Desc": "Sincronización de correo, calendario y contactos"
       },
       {
         "Name": "DoSvc",
         "Type": "Service",
-        "Desc": "Optimización de entrega de actualizaciones"
+        "Desc": "Optimización de distribución (Windows lo protege; suele dar acceso denegado)"
       },
       {
         "Name": "MapsBroker",
         "Type": "Service",
+        "Modo": "disabled",
         "Desc": "Administrador de mapas descargados"
-      },
-      {
-        "Name": "CDPSvc",
-        "Type": "Service",
-        "Desc": "Plataforma de dispositivos conectados"
       }
     ],
     "Level2_Auxiliary": [
@@ -146,7 +150,7 @@
       {
         "Name": "AdobeARMservice",
         "Type": "Service",
-        "Desc": "Actualizador de Adobe Acrobat"
+        "Desc": "Actualizador de Adobe Acrobat (Manual evita el bucle MSI 1603)"
       },
       {
         "Name": "BraveElevationService",
@@ -183,34 +187,49 @@
       {
         "Name": "Spooler",
         "Type": "Service",
-        "Desc": "Cola de impresión"
-      },
-      {
-        "Name": "SysMain",
-        "Type": "Service",
-        "Desc": "Administrador de precarga de aplicaciones"
-      },
-      {
-        "Name": "Themes",
-        "Type": "Service",
-        "Desc": "Temas y estilos visuales de Windows"
+        "Desc": "Cola de impresión (sin él no imprime la Epson)"
       },
       {
         "Name": "TabletInputService",
         "Type": "Service",
-        "Desc": "Servicio de teclado táctil y panel de escritura"
+        "Desc": "Teclado táctil, panel de emojis y escritura a mano"
       },
       {
         "Name": "WbioSrvc",
         "Type": "Service",
-        "Desc": "Servicio biométrico de Windows"
+        "Desc": "Servicio biométrico (huella o rostro de Windows Hello)"
       },
       {
         "Name": "Stisvc",
         "Type": "Service",
-        "Desc": "Adquisición de imágenes de Windows (Escáner/Cámara)"
+        "Desc": "Adquisición de imágenes de Windows (escáner o cámara)"
       }
     ]
+  },
+  "Restauracion": {
+    "Nota": "Valores de inicio de fábrica en Windows 11 para reversahiber -Fabrica. Revisión estática 2026-10-25: confirmar con sc.exe qc <servicio> en un equipo limpio. Modos: auto, delayed-auto, demand, disabled.",
+    "ValoresFabrica": {
+      "DiagTrack": "auto",
+      "diagnosticshub.standardcollector.service": "demand",
+      "dmwappushservice": "demand",
+      "WerSvc": "demand",
+      "DusmSvc": "auto",
+      "gupdate": "delayed-auto",
+      "gupdatem": "demand",
+      "EpsonScanSvc": "auto",
+      "OneSyncSvc": "delayed-auto",
+      "MapsBroker": "delayed-auto",
+      "CDPSvc": "delayed-auto",
+      "LenovoVantageService": "auto",
+      "AdobeARMservice": "auto",
+      "BraveElevationService": "demand",
+      "Spooler": "auto",
+      "SysMain": "auto",
+      "Themes": "auto",
+      "TabletInputService": "demand",
+      "WbioSrvc": "demand",
+      "Stisvc": "demand"
+    }
   },
   "Security": {
     "VitalServices": [
@@ -221,7 +240,10 @@
       "WSearch",
       "RpcSs",
       "EventLog",
-      "AudioSrv"
+      "AudioSrv",
+      "CDPSvc",
+      "SysMain",
+      "Themes"
     ],
     "EdrExclusions": [
       "WinDefend",
@@ -230,7 +252,9 @@
       "CrowdStrike",
       "McAfeeFramework",
       "Sophos",
-      "CarbonBlack"
+      "CarbonBlack",
+      "AVP",
+      "klnagent"
     ]
   },
   "Focalizar": {
@@ -239,9 +263,9 @@
       "python",
       "jupyter",
       "brave",
-      "excel",
+      "EXCEL",
       "nvda",
-      "code"
+      "Code"
     ]
   }
 }
